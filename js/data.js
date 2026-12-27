@@ -34,8 +34,20 @@ const PROJECTS = [
   {
     id: 'pastio', title: '파스티오', start: '2025-02', end: '2025-03', status: '업로드 완료',
     role: '1인 개발', tools: 'Unity',
-    summary: '만들래 제2회 10분 게임 콘테스트 방치편 출품작', detail: '[자세한 설명]',
-    cover: '', images: [], links: [], featured: false,
+    summary: '양을 키우며 목장을 지켜보는 방치형 수집 게임',
+    detail: `만들래 제2회 10분 게임 콘테스트 방치편 출품작입니다.
+기획, 아트, 개발을 혼자 맡아 약 한 달 동안 만들었습니다.
+
+- 양을 소환하고 식물을 심어 먹이면서 새로운 종류의 양을 찾습니다.
+- 양마다 이름을 지어 줄 수 있고, 마우스를 올리면 상태가 보입니다.
+- 10분 안에 모든 양을 모을 수 있게 밸런스를 맞췄습니다.`,
+    cover: 'asset/pastio/cover.png',
+    images: ['asset/pastio/play-1.png', 'asset/pastio/play-2.png', 'asset/pastio/play-3.png'],
+    links: [
+      { label: '플레이하기', url: 'https://playinit.net/games/pastio' },
+      { label: '제작 후기', url: 'https://playinit.net/posts/270' },
+    ],
+    featured: false,
   },
   {
     id: 'dungeon-master', title: '초보자 던전 마스터', start: '2024', end: '2024', status: '정식 출시',

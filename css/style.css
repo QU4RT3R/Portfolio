@@ -172,6 +172,8 @@ dialog::backdrop { background: rgb(17 17 17 / 60%); }
   background: #fff;
 }
 #detail-body { display: grid; gap: 24px; padding: 0 var(--side) 40px; }
+/* 추가 그림은 자르지 않고 원래 비율로 보여 준다 */
+#detail-body > img:not(:first-child) { aspect-ratio: auto; }
 .detail-text h2 { display: inline; }
 .detail-text dl { display: grid; gap: 4px; margin: 16px 0; }
 .detail-text dl div { display: flex; gap: 16px; }
