@@ -64,12 +64,12 @@ const HISTORY = [
   { when: '2024', title: '초보자 던전 마스터 (아트 참여)', text: 'BIC 일반부문 전시, 버닝비버 전시, 스팀 얼리 액세스 출시' },
 ];
 
-// icon이 비어 있으면 회색 상자가 나온다
+// icon이 비어 있으면 회색 상자가 나온다. 로고는 각 회사의 것이라 모양과 색을 바꾸지 않는다
 const TOOLS = [
-  { name: 'Aseprite', level: '고급', icon: '' },
-  { name: 'Clip Studio Paint', level: '중급', icon: '' },
-  { name: 'Unity', level: '중급', icon: '' },
-  { name: 'Figma', level: '중급', icon: '' },
-  { name: 'Notion', level: '중급', icon: '' },
-  { name: 'Blender', level: '초급', icon: '' },
+  { name: 'Aseprite', level: '고급', icon: 'asset/tools/aseprite.svg' },
+  { name: 'Clip Studio Paint', level: '중급', icon: 'asset/tools/clip-studio-paint.png' },
+  { name: 'Unity', level: '중급', icon: 'asset/tools/unity.svg' },
+  { name: 'Figma', level: '중급', icon: 'asset/tools/figma.svg' },
+  { name: 'Notion', level: '중급', icon: 'asset/tools/notion.svg' },
+  { name: 'Blender', level: '초급', icon: 'asset/tools/blender.svg' },
 ];

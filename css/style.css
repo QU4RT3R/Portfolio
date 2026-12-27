@@ -142,7 +142,8 @@ span.picture.empty { display: grid; place-items: center; color: var(--ink-soft);
 .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
 .tools li { display: flex; align-items: center; gap: 12px; line-height: 1.3; }
 .tools .sub { display: block; }
-.icon { flex: none; width: 52px; height: 52px; border-radius: 12px; }
+.icon { flex: none; width: 52px; height: 52px; object-fit: contain; }
+.icon.empty, .icon[src$=".png"] { border-radius: 12px; }  /* png는 배경이 있는 네모난 앱 아이콘이라 모서리를 둥글린다 */
 
 .contact { display: grid; gap: 12px; }
 .contact a { display: block; padding: 16px 20px; border-radius: 12px; background: var(--sky-light); }
