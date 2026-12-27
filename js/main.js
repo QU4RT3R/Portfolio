@@ -15,9 +15,15 @@
 
   const isOngoing = project => !project.end;
   const month = value => value.replace('-', '.');
-  const period = project =>
-    `${project.start ? month(project.start) : '[시작한 달]'} ~ ${project.end ? month(project.end) : ''}`.trim();
-  const badge = project => isOngoing(project) ? '<span class="badge">진행 중</span>' : '';
+  // 시작과 끝이 같은 달이면 한 번만 적는다
+  const period = project => project.start && project.start === project.end
+    ? month(project.start)
+    : `${project.start ? month(project.start) : '[시작한 달]'} ~ ${isOngoing(project) ? '현재' : month(project.end)}`;
+  const badge = project => {
+    const text = isOngoing(project) ? '진행 중' : project.status;
+    if (!text) return '';
+    return `<span class="badge${isOngoing(project) ? '' : ' done'}">${escape(text)}</span>`;
+  };
 
   function picture(src, alt, note) {
     return src
@@ -44,7 +50,7 @@
       ${picture(project.cover, '', '16:9')}
       <span class="row-text">
         <span class="sub">${escape(period(project))}</span>
-        <strong>${escape(project.title)}</strong>
+        <span><strong>${escape(project.title)}</strong>${badge(project)}</span>
         <span class="sub">${escape(project.role)}</span>
       </span>
     </a></li>`;
@@ -86,6 +92,7 @@
         <dl>
           <div><dt>기간</dt><dd>${escape(period(project))}</dd></div>
           <div><dt>맡은 일</dt><dd>${escape(project.role)}</dd></div>
+          ${project.tools && `<div><dt>도구</dt><dd>${escape(project.tools)}</dd></div>`}
         </dl>
         <p class="lead">${escape(project.summary)}</p>
         <p class="description">${escape(project.detail)}</p>
@@ -132,6 +139,11 @@
   $('#featured').innerHTML = PROJECTS.filter(project => project.featured).slice(0, 2).map(card).join('');
   $('#gallery').innerHTML = sorted.map(card).join('');
   $('#timeline').innerHTML = renderTimeline();
+  $('#history-list').innerHTML = HISTORY.map(item => `
+    <li>
+      <span class="sub">${escape(item.when)}</span>
+      <span><strong>${escape(item.title)}</strong><span class="sub">${escape(item.text)}</span></span>
+    </li>`).join('');
   $('#tool-list').innerHTML = TOOLS.map(tool => `
     <li>
       ${tool.icon ? `<img class="icon" src="${escape(tool.icon)}" alt="">` : '<span class="icon empty"></span>'}
