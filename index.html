@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#top" aria-label="맨 위로"><img src="asset/ssssss.png" alt="" width="241" height="178"></a>
+    <nav>
+      <a href="#projects">프로젝트</a>
+      <a href="#tools">툴</a>
+      <a href="#contact">연락처</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 첫 화면: 소개와 진행 중인 프로젝트 1~2개 -->
+    <section class="hero">
+      <div class="intro">
+        <h1>[이름]</h1>
+        <p>[한 줄 소개]</p>
+      </div>
+      <h2 class="small-title">지금 만드는 중</h2>
+      <div id="featured" class="featured"></div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <h2>프로젝트</h2>
+        <div class="switch" role="group" aria-label="보기 방식">
+          <button type="button" data-view="gallery" aria-pressed="true">그림</button>
+          <button type="button" data-view="timeline" aria-pressed="false">타임라인</button>
+        </div>
+      </div>
+      <div id="gallery" class="gallery"></div>
+      <div id="timeline" class="timeline" hidden></div>
+    </section>
+
+    <section id="tools">
+      <h2>툴</h2>
+      <ul id="tool-list" class="tools"></ul>
+    </section>
+
+    <section id="contact">
+      <h2>연락처</h2>
+      <ul class="contact">
+        <li><a href="mailto:q4t4q1@gmail.com"><span class="sub">이메일</span><strong>q4t4q1@gmail.com</strong></a></li>
+        <li><a href="https://x.com/Q4T4Q1" target="_blank" rel="noopener"><span class="sub">트위터</span><strong>@Q4T4Q1</strong></a></li>
+        <li><a href="https://github.com/QU4RT3R" target="_blank" rel="noopener"><span class="sub">깃허브</span><strong>QU4RT3R</strong></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- 프로젝트를 누르면 열리는 상세 창 -->
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-bar"><button type="button" id="detail-close">닫기</button></div>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>

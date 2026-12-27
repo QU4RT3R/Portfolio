@@ -1,0 +1,220 @@
+/* 사이트 전체의 색. 색을 바꿀 때는 여기만 고친다. */
+:root {
+  --sky-light: #c4f1ff;  /* 연한 하늘 (메인) */
+  --sky-vivid: #9ff3ff;  /* 쨍한 하늘 */
+  --ink: #111;
+  --ink-soft: #5c666b;
+  --empty: #e9edef;      /* 그림이 아직 없는 자리 */
+  --side: 24px;          /* 화면 양옆 여백 */
+}
+
+/* 기본은 휴대폰 모양이고, 넓은 화면에서 달라지는 것만 맨 아래 @media에 적는다. */
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+html:has(dialog[open]) { overflow: hidden; }  /* 상세 창 뒤의 화면이 같이 넘어가지 않게 */
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  word-break: keep-all;  /* 한국어 단어 중간에서 줄이 바뀌지 않게 */
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+strong { font-weight: 700; }
+.sub { color: var(--ink-soft); font-size: 14px; }
+h1 { font-size: 32px; line-height: 1.2; }
+h2 { font-size: 26px; line-height: 1.3; }
+
+button {
+  min-height: 44px;  /* 손가락으로 누르기 편한 크기 */
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  background: var(--empty);
+  font: inherit;
+}
+
+:focus-visible { outline: 3px solid #2a8ba3; outline-offset: 3px; }
+
+/* ---------- 위쪽 메뉴 ---------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 max(var(--side), (100% - 1120px) / 2);  /* 본문과 왼쪽 줄을 맞춘다 */
+  background: #fff;
+}
+.logo img { display: block; width: auto; height: 38px; }
+.top nav { display: flex; margin-right: -10px; }
+.top nav a { padding: 10px; }
+.top nav a:hover { background: var(--sky-light); border-radius: 8px; }
+
+/* ---------- 구역 ---------- */
+main > section {
+  max-width: 1168px;
+  margin: 0 auto;
+  padding: 48px var(--side);
+  scroll-margin-top: 48px;  /* 메뉴로 이동할 때 제목이 위쪽 메뉴에 가리지 않게 */
+}
+main > .hero { padding-top: 16px; }
+.small-title { margin: 24px 0 12px; font-size: 18px; }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.switch { display: flex; gap: 4px; }
+.switch [aria-pressed="true"] { background: var(--sky-vivid); font-weight: 700; }
+
+/* ---------- 그림과 카드 ---------- */
+.picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.empty { background: var(--empty); }
+span.picture.empty { display: grid; place-items: center; color: var(--ink-soft); font-size: 14px; }
+
+.featured, .gallery { display: grid; gap: 28px 24px; }
+.gallery, .timeline, .tools, .contact { margin-top: 24px; }
+
+.card { display: block; }
+.card-text { display: block; padding-top: 12px; }
+.card-text .sub { display: block; }
+.featured strong { font-size: 20px; }
+.card:hover .picture, .row:hover .picture { outline: 4px solid var(--sky-vivid); }
+
+.badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 10px;
+  border-radius: 99px;
+  background: var(--sky-light);
+  font-size: 13px;
+  vertical-align: 2px;
+}
+
+/* ---------- 타임라인 ---------- */
+.period { padding: 0 0 32px 24px; border-left: 3px solid var(--sky-vivid); }
+.period:last-child { padding-bottom: 0; }
+.period h3 { position: relative; margin-bottom: 16px; font-size: 20px; line-height: 1; }
+.period h3::before {  /* 줄 위의 동그라미 */
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: -33px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--sky-vivid);
+}
+.period ul { display: grid; gap: 20px; }
+.row { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; }
+.row .picture { border-radius: 8px; }
+.row-text > * { display: block; }
+
+/* ---------- 툴, 연락처 ---------- */
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+.tools li { display: flex; align-items: center; gap: 12px; line-height: 1.3; }
+.tools .sub { display: block; }
+.icon { flex: none; width: 52px; height: 52px; border-radius: 12px; }
+
+.contact { display: grid; gap: 12px; }
+.contact a { display: block; padding: 16px 20px; border-radius: 12px; background: var(--sky-light); }
+.contact a:hover { background: var(--sky-vivid); }
+.contact a > * { display: block; }
+
+/* ---------- 상세 창. 휴대폰에서는 화면을 꽉 채운다 ---------- */
+dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgb(17 17 17 / 60%); }
+.detail-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px var(--side);
+  background: #fff;
+}
+#detail-body { display: grid; gap: 24px; padding: 0 var(--side) 40px; }
+.detail-text h2 { display: inline; }
+.detail-text dl { display: grid; gap: 4px; margin: 16px 0; }
+.detail-text dl div { display: flex; gap: 16px; }
+.detail-text dt { flex: none; width: 56px; color: var(--ink-soft); }
+.lead { margin-bottom: 8px; font-size: 18px; font-weight: 700; }
+.description { white-space: pre-line; }  /* data.js에서 바꾼 줄을 그대로 보여 준다 */
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.links a { padding: 10px 18px; border-radius: 8px; background: var(--sky-vivid); }
+
+/* ---------- 넓은 화면 (태블릿, 컴퓨터) ---------- */
+@media (min-width: 720px) {
+  h1 { font-size: 44px; }
+  h2 { font-size: 32px; }
+  main > section { padding-top: 64px; padding-bottom: 64px; }
+  main > .hero { padding-top: 32px; }
+
+  /* 진행 중인 것이 2개면 나란히, 1개면 그림을 왼쪽에 크게 두고 글을 옆에 놓는다 */
+  .featured { grid-template-columns: 1fr 1fr; }
+  .featured .card:only-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+    align-items: end;
+  }
+  .gallery { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+  .row { grid-template-columns: 240px 1fr; gap: 24px; }
+  .row strong { font-size: 20px; }
+  .period { padding-left: 40px; }
+  .period h3::before { left: -49px; }
+
+  .tools { grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
+  .icon { width: 72px; height: 72px; }
+  .contact { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  dialog { width: min(920px, 100% - 64px); height: auto; max-height: calc(100% - 64px); border-radius: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- 마우스 커서 ---------- */
+/* 커서와 파티클을 그리는 투명한 판. 맨 위에 있지만 클릭은 아래로 통과한다. */
+.cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* 그림 커서가 준비된 뒤에만 원래 커서를 숨긴다. 그림을 못 읽으면 원래 커서가 그대로 보인다. */
+.has-cursor, .has-cursor * { cursor: none !important; }
